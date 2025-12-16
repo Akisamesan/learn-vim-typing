@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vim Master | タイピングゲーム</title>
+  <link rel="stylesheet" href="resources/vim-master.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <div class="title-group">
+        <h1>Vim Master</h1>
+        <p>React/TypeScriptコードで学ぶ、実践型Vimタイピングゲーム</p>
+      </div>
+      <div class="score" id="scoreLabel">スコア: 0</div>
+    </div>
+
+    <div class="progress card">
+      <div class="progress-label">
+        <span id="progressText">問題 1 / 15</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <span id="progressBar"></span>
+      </div>
+    </div>
+
+    <div class="top-row">
+      <div class="card" id="gameCard">
+        <div class="header" style="margin-bottom: 8px;">
+          <div class="badge">実践シチュエーション</div>
+          <div class="timer green" id="timer">10.0s</div>
+        </div>
+
+        <div class="challenge">
+          <h2 id="task">この行を削除したい</h2>
+          <p id="description" class="text">React/TypeScriptのコードを題材にVim操作を復習しましょう。</p>
+        </div>
+
+        <div class="input-area">
+          <div>
+            <label for="commandInput">Vimコマンドを入力</label>
+            <input id="commandInput" type="text" autocomplete="off" spellcheck="false" placeholder="例: dd" />
+          </div>
+          <div>
+            <label>現在の状態</label>
+            <div class="buttons">
+              <button class="button accent" id="hintBtn">ヒントを見る (-5点)</button>
+              <button class="button ghost" id="skipBtn">スキップ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+        <div class="hint" id="hintBox"></div>
+
+        <div class="footer-note">
+          入力はリアルタイム判定。Enter不要です。各問題は10秒制限、時間切れで自動的に次へ進みます。
+        </div>
+      </div>
+
+      <div class="card editor" id="editorCard">
+        <div class="editor-header">
+          <div class="bubbles">
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+          </div>
+          <span id="filename">example.tsx</span>
+        </div>
+        <div class="editor-body" id="codeArea"></div>
+        <div class="editor-footer">
+          <span class="status-strong">-- NORMAL --</span>
+          <span id="cursorPos">1,1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card result" id="resultCard" style="display:none;">
+      <h2>お疲れさまでした！</h2>
+      <p>ゲームはすべて終了しました。結果を振り返りましょう。</p>
+      <div class="result-metrics">
+        <div class="metric">
+          <strong id="finalScore">0 / 150</strong>
+          <span>総合スコア</span>
+        </div>
+        <div class="metric">
+          <strong id="finalTime">0.0s</strong>
+          <span>クリア時間</span>
+        </div>
+        <div class="metric">
+          <strong id="avgTime">0.0s</strong>
+          <span>平均時間 / 問</span>
+        </div>
+      </div>
+      <button class="button accent" id="restartBtn">もう一度プレイ</button>
+    </div>
+  </div>
+
+  <script src="resources/vim-master.js"></script>
+</body>
+</html>
