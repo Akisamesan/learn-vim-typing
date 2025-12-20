@@ -466,15 +466,38 @@ button:hover:not(:disabled) {
   border-color: transparent;
 }
 
+.feedback-slot {
+  min-height: 48px;
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.feedback-slot .feedback {
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.feedback-slot.visible .feedback {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 .feedback {
   padding: 10px 14px;
   border-radius: 12px;
-  margin-top: 8px;
+  margin: 0;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  animation: fade 300ms ease;
+  border: 1px solid transparent;
+  background: transparent;
 }
 
 .feedback.correct {

@@ -459,9 +459,11 @@ function App() {
             </div>
           </div>
 
-          {feedback ? (
-            <div className={`feedback ${feedback.type}`}>{feedback.message}</div>
-          ) : null}
+          <div className={`feedback-slot ${feedback ? 'visible' : ''}`} aria-live="polite">
+            <div className={`feedback ${feedback?.type ?? ''}`}>
+              {feedback?.message ?? ''}
+            </div>
+          </div>
 
           <div className="body-grid">
             <div className="task-panel">
