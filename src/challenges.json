@@ -1,6 +1,8 @@
 [
   {
-    "task": "不要になったデバッグログ行を削除",
+    "id": "delete-debug-log-line",
+    "difficulty": "easy",
+    "task": "デバッグログ行を削除",
     "code": [
       "const fetchUser = async () => {",
       "  const user = await api.getUser();",
@@ -11,11 +13,13 @@
     "cursorLine": 2,
     "cursorColumn": 3,
     "answer": "dd",
-    "hint": "カーソル行を丸ごと消して次の行に移動するコマンドです。",
-    "description": "ログ行だけを消してコードをすっきりさせます。ddはシンプルな行削除の基本。"
+    "hint": "カーソル行を削除して次の行へ",
+    "description": "dd 行削除"
   },
   {
-    "task": "一時変数 tempValue を削除",
+    "id": "delete-tempvalue-word",
+    "difficulty": "easy",
+    "task": "tempValue を削除",
     "code": [
       "function formatName(user: User) {",
       "  const tempValue = user.name.trim();",
@@ -25,11 +29,13 @@
     "cursorLine": 1,
     "cursorColumn": 9,
     "answer": "dw",
-    "hint": "カーソル位置から次の単語境界まで削除します。",
-    "description": "dw は単語単位の削除。単語末尾までをまとめて消せます。"
+    "hint": "カーソル位置から単語末尾まで削除",
+    "description": "dw 単語削除"
   },
   {
-    "task": "配列の余分なカンマを1文字削除",
+    "id": "delete-extra-comma",
+    "difficulty": "easy",
+    "task": "余分なカンマを削除",
     "code": [
       "const tools = [",
       "  'vim',",
@@ -40,11 +46,13 @@
     "cursorLine": 3,
     "cursorColumn": 9,
     "answer": "x",
-    "hint": "カーソル下の1文字だけを消す最小削除コマンドです。",
-    "description": "x はピンポイントに1文字を削除します。カンマや括弧消しで頻出。"
+    "hint": "カーソル下の1文字を削除",
+    "description": "x 1文字削除"
   },
   {
-    "task": "TODO の行を丸ごと書き換える",
+    "id": "change-todo-line",
+    "difficulty": "easy",
+    "task": "TODO 行を書き換え",
     "code": [
       "const Button = () => {",
       "  return <button>TODO</button>;",
@@ -53,10 +61,12 @@
     "cursorLine": 1,
     "cursorColumn": 3,
     "answer": "cc",
-    "hint": "行の内容を削除して挿入モードへ入ります。",
-    "description": "cc は行全体を置き換えるときに便利。書き換えたい行で実行します。"
+    "hint": "行を削除して挿入モードへ",
+    "description": "cc 行全体を置換"
   },
   {
+    "id": "yank-deps-line",
+    "difficulty": "easy",
     "task": "依存配列の行をコピー",
     "code": [
       "useEffect(() => {",
@@ -66,11 +76,13 @@
     "cursorLine": 2,
     "cursorColumn": 1,
     "answer": "yy",
-    "hint": "行をヤンク（コピー）します。ペーストに備えて取得しましょう。",
-    "description": "yy は現在行をレジスタへコピーします。ペーストは p で。"
+    "hint": "行をヤンク",
+    "description": "yy 行コピー"
   },
   {
-    "task": "コピー済みの処理をすぐ下に貼り付け",
+    "id": "paste-copied-process",
+    "difficulty": "easy",
+    "task": "コピーした行を下に貼り付け",
     "code": [
       "const numbers = [1, 2, 3];",
       "const doubled = numbers.map((n) => n * 2);",
@@ -79,66 +91,78 @@
     "cursorLine": 1,
     "cursorColumn": 1,
     "answer": "p",
-    "hint": "直前にヤンクした内容をカーソル行の下へ貼り付けます。",
-    "description": "p は現在行の下にペースト。大文字Pは上に貼り付け。"
+    "hint": "ヤンク内容を下に貼り付け",
+    "description": "p 下に貼り付け P 上に貼り付け"
   },
   {
-    "task": "行頭のインデントにすぐ移動",
+    "id": "move-to-line-start",
+    "difficulty": "easy",
+    "task": "行頭インデントへ移動",
     "code": [
       "    const headline = user.title || 'Guest';"
     ],
     "cursorLine": 0,
     "cursorColumn": 18,
     "answer": "0",
-    "hint": "行の最初の文字へジャンプします。",
-    "description": "0 でインデント先頭へ移動。^ との違いも覚えておくと便利。"
+    "hint": "行の先頭へ",
+    "description": "0 行頭 ^ は最初の文字"
   },
   {
-    "task": "行末のセミコロンへジャンプ",
+    "id": "move-to-line-end",
+    "difficulty": "easy",
+    "task": "行末へ移動",
     "code": [
       "  const isAdmin = role === 'admin';"
     ],
     "cursorLine": 0,
     "cursorColumn": 5,
     "answer": "$",
-    "hint": "現在行の末尾へ移動します。",
-    "description": "$ は最終文字にジャンプ。長い行の編集に素早く使えます。"
+    "hint": "行末へ",
+    "description": "$ 行末"
   },
   {
-    "task": "次の単語 email へ移動",
+    "id": "move-to-next-word",
+    "difficulty": "easy",
+    "task": "次の単語へ移動",
     "code": [
       "const { name, email } = user;"
     ],
     "cursorLine": 0,
     "cursorColumn": 9,
     "answer": "w",
-    "hint": "次の単語の先頭へジャンプします。",
-    "description": "w は単語の先頭へ順方向に移動。カンマ区切りの移動に最適。"
+    "hint": "次の単語先頭へ",
+    "description": "w 次の単語へ"
   },
   {
-    "task": "一つ前の単語 user に戻る",
+    "id": "move-to-prev-word",
+    "difficulty": "easy",
+    "task": "前の単語へ移動",
     "code": [
       "return user.profile.displayName;"
     ],
     "cursorLine": 0,
     "cursorColumn": 13,
     "answer": "b",
-    "hint": "前の単語の先頭へ戻ります。",
-    "description": "b は逆方向の単語移動。戻りたいときの基本操作。"
+    "hint": "前の単語先頭へ",
+    "description": "b 前の単語へ"
   },
   {
-    "task": "カーソル位置の前から文字を挿入",
+    "id": "insert-before-cursor",
+    "difficulty": "easy",
+    "task": "カーソル前に挿入",
     "code": [
       "const status = 'pending';"
     ],
     "cursorLine": 0,
     "cursorColumn": 7,
     "answer": "i",
-    "hint": "ノーマルモードから挿入モードに入る基本コマンド。",
-    "description": "i はカーソル位置の手前に文字を追加できます。最も頻出のモード切替。"
+    "hint": "挿入モードへ",
+    "description": "i 挿入開始"
   },
   {
-    "task": "行末にコメントを追加する位置へ移動",
+    "id": "append-at-line-end",
+    "difficulty": "easy",
+    "task": "行末で挿入",
     "code": [
       "function save(user: User) {",
       "  return api.save(user)",
@@ -147,11 +171,13 @@
     "cursorLine": 1,
     "cursorColumn": 5,
     "answer": "A",
-    "hint": "現在行の末尾にカーソルを移動し、挿入モードへ入ります。",
-    "description": "A は追記作業に便利。末尾へのジャンプと挿入を同時に行います。"
+    "hint": "行末へ移動して挿入",
+    "description": "A 行末で挿入"
   },
   {
-    "task": "次の行に空行を挿入して return を分ける",
+    "id": "open-line-below",
+    "difficulty": "easy",
+    "task": "下に新しい行を作る",
     "code": [
       "if (!user) return null;",
       "return <Profile user={user} />;"
@@ -159,32 +185,44 @@
     "cursorLine": 0,
     "cursorColumn": 1,
     "answer": "o",
-    "hint": "現在行の下に新しい行を開いて挿入モードに入ります。",
-    "description": "o は次の行を作成して即挿入。if と return を分けたいときに便利。"
+    "hint": "下の行を開いて挿入",
+    "description": "o 下に行追加"
   },
   {
-    "task": "この行からまとめて選択を開始",
+    "id": "visual-line-select",
+    "difficulty": "easy",
+    "task": "行単位で選択開始",
     "code": [
-      "const lines = text.split('\\\\n');",
+      "const lines = text.split('\\n');",
       "const trimmed = lines.map((l) => l.trim());",
       "const filtered = trimmed.filter(Boolean);"
     ],
     "cursorLine": 1,
     "cursorColumn": 1,
     "answer": "V",
-    "hint": "行単位のビジュアルモードを開始します。",
-    "description": "V は丸ごと行選択。複数行のインデントや削除に使います。"
+    "hint": "ビジュアル行選択",
+    "description": "V 行選択"
   },
   {
-    "task": "直前の編集を取り消す",
+    "id": "undo-last-change",
+    "difficulty": "normal",
+    "task": "直前の変更を戻す",
     "code": [
       "setCount(count + 1);",
       "// 変更を元に戻したい"
     ],
+    "undoTo": {
+      "code": [
+        "setCount(count);",
+        "// 変更を元に戻したい"
+      ],
+      "cursorLine": 0,
+      "cursorColumn": 5
+    },
     "cursorLine": 0,
     "cursorColumn": 5,
     "answer": "u",
-    "hint": "最後の変更を1つ取り消します。",
-    "description": "u は直前の操作をアンドゥ。連打でさらに戻せます。"
+    "hint": "最後の変更を1つ戻す",
+    "description": "u 元に戻す"
   }
 ]

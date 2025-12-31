@@ -251,6 +251,59 @@
   flex-wrap: wrap;
 }
 
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid #a855f7;
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle input {
+  transform: scale(1.05);
+}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -303,6 +356,11 @@ button:hover:not(:disabled) {
   padding: 12px;
   border-radius: 12px;
   margin-top: 4px;
+}
+
+.hint-box.copy-mode {
+  grid-template-columns: 1fr;
+  gap: 0;
 }
 
 .hint-icon {
